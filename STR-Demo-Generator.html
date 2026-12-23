@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STR ভিজ্যুয়াল ডেমো জেনারেটর - একাডেমিক স্টাডি ডেমো</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+      --critical: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app-header {
+      max-width: 1280px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .app-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .app-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: #f8fafc;
+    }
+
+    .main-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Section */
+    .form-panel {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 6px;
+      margin: 18px 0 12px 0;
+    }
+
+    .form-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .red-flag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .custom-flag-add {
+      display: flex;
+      gap: 8px;
+    }
+
+    .custom-flag-add input {
+      flex: 1;
+    }
+
+    /* Live Preview Card */
+    .preview-wrapper {
+      position: sticky;
+      top: 16px;
+    }
+
+    .str-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      border-top: 6px solid var(--primary);
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .demo-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .report-meta-box {
+      text-align: right;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 540px) {
+      .report-meta-box {
+        text-align: left;
+        width: 100%;
+      }
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      word-break: break-word;
+    }
+
+    /* Risk Meter Box */
+    .risk-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .risk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .risk-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .risk-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .risk-bar-fill {
+      height: 100%;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .risk-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Card Sections */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .card-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-panel {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .info-panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .kv-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Amount & Threshold Box */
+    .amount-panel {
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .amount-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .amount-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .amount-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .threshold-track {
+      width: 100%;
+      height: 12px;
+      background: #ccfbf1;
+      border: 1px solid #5eead4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .threshold-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .threshold-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Red flags & Narrative */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .flag-tag {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .narrative-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .narrative-text {
+      font-size: 0.86rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 4px;
+    }
+
+    .card-footer-note {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .app-header,
+      .form-panel {
+        display: none !important;
+      }
+      .main-grid {
+        display: block;
+      }
+      .preview-wrapper {
+        position: static;
+      }
+      .str-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        border-top: 6px solid var(--primary);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-title">
+      <h1>সন্দেহজনক লেনদেন প্রতিবেদন (STR) ভিজ্যুয়াল জেনারেটর</h1>
+      <p>একাডেমিক স্টাডি ও কমপ্লায়েন্স প্রশিক্ষণের জন্য ইন্টারেক্টিভ ডেমো টুল</p>
+    </div>
+    <div class="action-buttons">
+      <button type="button" class="btn btn-outline" onclick="window.print()">প্রিন্ট করুন</button>
+      <button type="button" class="btn btn-primary" onclick="saveAsImage()">ছবি হিসেবে সেভ করুন (PNG)</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- Left Column: Editable Input Form -->
+    <section class="form-panel">
+      <h2 class="form-section-title">১. রিপোর্ট ও ব্যাংকের তথ্য</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-report-id">রিপোর্ট আইডি (Report ID)</label>
+          <input type="text" id="in-report-id" value="DEMO-STR-2026-418" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-bank-name">রিপোর্টিং ব্যাংক ও শাখার নাম</label>
+          <input type="text" id="in-bank-name" value="স্ট্যান্ডার্ড কমার্শিয়াল ব্যাংক পিএলসি, মতিঝিল শাখা" oninput="updateCard()" />
+        </div>
+      </div>
+
+      <h2 class="form-section-title">২. হিসাবধারীর কেওয়াইসি (KYC) তথ্য</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-holder-name">হিসাবধারীর নাম</label>
+          <input type="text" id="in-holder-name" value="মোঃ তানভীর আহমেদ" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-nid">NID নম্বর</label>
+          <input type="text" id="in-nid" value="1988459201847" oninput="updateCard()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-account-no">হিসাব নম্বর</label>
+          <input type="text" id="in-account-no" value="2050194820014" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-profession">পেশা</label>
+          <input type="text" id="in-profession" value="ক্ষুদ্র ইলেকট্রনিক্স ব্যবসায়ী" oninput="updateCard()" />
+        </div>
+      </div>
+
+      <h2 class="form-section-title">৩. লেনদেন ও প্রেরকের বিবরণ</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-amount">লেনদেনের পরিমাণ টাকায় (BDT)</label>
+          <input type="number" id="in-amount" value="1450000" min="0" step="1000" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-date">লেনদেনের তারিখ</label>
+          <input type="date" id="in-date" value="2026-12-24" oninput="updateCard()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-channel">লেনদেনের মাধ্যম (Channel)</label>
+          <input type="text" id="in-channel" value="SWIFT / বৈদেশিক রেমিট্যান্স" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-originator">প্রেরকের নাম</label>
+          <input type="text" id="in-originator" value="গ্লোবাল ট্রেড সলিউশনস লিমিটেড" oninput="updateCard()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="in-country">প্রেরকের দেশ</label>
+          <input type="text" id="in-country" value="সংযুক্ত আরব আমিরাত (UAE)" oninput="updateCard()" />
+        </div>
+        <div class="form-group">
+          <label for="in-orig-bank">প্রেরক ব্যাংকের নাম</label>
+          <input type="text" id="in-orig-bank" value="এমিরেটস ইন্টারন্যাশনাল ব্যাংক" oninput="updateCard()" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="in-swift">SWIFT / BIC কোড</label>
+        <input type="text" id="in-swift" value="EBILAEADXXX" oninput="updateCard()" />
+      </div>
+
+      <h2 class="form-section-title">৪. কমপ্লায়েন্স, রেড ফ্ল্যাগ ও পর্যবেক্ষণ</h2>
+      <div class="form-group">
+        <label>রেড ফ্ল্যাগ সূচক নির্বাচন করুন (স্বয়ংক্রিয় ঝুঁকির মাত্রা নির্ণয়ের জন্য)</label>
+        <div class="red-flag-list" id="flag-list">
+          <label class="checkbox-item">
+            <input type="checkbox" checked onchange="updateCard()" value="ঘোষিত আয়ের সাথে অসামঞ্জস্যপূর্ণ বড় অঙ্কের লেনদেন" />
+            <span>ঘোষিত আয়ের সাথে অসামঞ্জস্যপূর্ণ বড় অঙ্কের লেনদেন</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" checked onchange="updateCard()" value="অসম্পর্কিত তৃতীয় পক্ষ বা বিদেশি প্রতিষ্ঠান থেকে তহবিল আগমন" />
+            <span>অসম্পর্কিত তৃতীয় পক্ষ বা বিদেশি প্রতিষ্ঠান থেকে তহবিল আগমন</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" onchange="updateCard()" value="১০ লক্ষ টাকা (CTR) সীমার ঠিক নিচে ভেঙে ভেঙে লেনদেন (Structuring)" />
+            <span>১০ লক্ষ টাকা (CTR) সীমার ঠিক নিচে ভেঙে ভেঙে লেনদেন (Structuring)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" onchange="updateCard()" value="দীর্ঘদিন নিষ্ক্রিয় থাকা হিসাবে হঠাৎ অস্বাভাবিক লেনদেন" />
+            <span>দীর্ঘদিন নিষ্ক্রিয় থাকা হিসাবে হঠাৎ অস্বাভাবিক লেনদেন</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" onchange="updateCard()" value="অর্থ জমার পরপরই দ্রুত নগদ উত্তোলন বা অন্যত্র স্থানান্তর" />
+            <span>অর্থ জমার পরপরই দ্রুত নগদ উত্তোলন বা অন্যত্র স্থানান্তর</span>
+          </label>
+        </div>
+        <div class="custom-flag-add">
+          <input type="text" id="custom-flag-input" placeholder="নতুন কাস্টম রেড ফ্ল্যাগ যোগ করুন..." />
+          <button type="button" class="btn btn-outline" onclick="addCustomFlag()">যোগ করুন</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="in-narrative">সন্দেহের বিবরণ / পর্যবেক্ষণ</label>
+        <textarea id="in-narrative" oninput="updateCard()">হিসাবধারীর কেওয়াইসি প্রোফাইল অনুযায়ী তিনি একজন ক্ষুদ্র স্থানীয় ব্যবসায়ী এবং তাঁর মাসিক গড় লেনদেন ১.৫ লক্ষ টাকার মধ্যে সীমাবদ্ধ। কিন্তু সাম্প্রতিক সময়ে বিদেশি একটি বাণিজ্যিক প্রতিষ্ঠান থেকে কোনো বৈধ আমদানি-রপ্তানি নথিপত্র ছাড়াই ১৪,৫০,০০০ টাকা জমা হয়েছে, যা তাঁর পরিচিত ব্যবসায়িক কার্যক্রমের সাথে সামঞ্জস্যপূর্ণ নয়।</textarea>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Visual Summary Card -->
+    <section class="preview-wrapper">
+      <div class="str-card" id="str-card-capture">
+        <div class="card-top-bar">
+          <div>
+            <span class="demo-badge">একাডেমিক স্টাডি ডেমো</span>
+            <h2 class="card-title">সন্দেহজনক লেনদেন প্রতিবেদন (STR) সারসংক্ষেপ</h2>
+            <p class="card-subtitle" id="out-bank-name">স্ট্যান্ডার্ড কমার্শিয়াল ব্যাংক পিএলসি, মতিঝিল শাখা</p>
+          </div>
+          <div class="report-meta-box">
+            <span class="meta-label">রিপোর্ট আইডি</span>
+            <span class="meta-value" id="out-report-id">DEMO-STR-2026-418</span>
+            <span class="meta-label" style="margin-top: 4px;">তারিখ: <strong id="out-date">2026-12-24</strong></span>
+          </div>
+        </div>
+
+        <!-- Automated Risk Meter -->
+        <div class="risk-box">
+          <div class="risk-header">
+            <span>স্বয়ংক্রিয় ঝুঁকির মাত্রা (Risk Level Meter)</span>
+            <span class="risk-pill" id="out-risk-badge" style="background-color: #d97706;">মাঝারি ঝুঁকি (Medium)</span>
+          </div>
+          <div class="risk-bar-track">
+            <div class="risk-bar-fill" id="out-risk-bar" style="width: 50%; background-color: #d97706;"></div>
+          </div>
+          <p class="risk-note" id="out-risk-note">নির্বাচিত রেড ফ্ল্যাগ সূচক: ২টি — প্রাথমিক যাচাই ও পর্যবেক্ষণ প্রয়োজন।</p>
+        </div>
+
+        <!-- Transaction Amount & 10 Lakh CTR Comparison -->
+        <div class="amount-panel">
+          <div class="amount-top">
+            <span class="amount-title">লেনদেনের পরিমাণ ও CTR (১০ লক্ষ টাকা) সীমা তুলনা</span>
+            <span class="amount-number" id="out-amount">৳ ১৪,৫০,০০০</span>
+          </div>
+          <div class="threshold-track">
+            <div class="threshold-fill" id="out-threshold-bar" style="width: 100%; background-color: #dc2626;"></div>
+          </div>
+          <div class="threshold-meta">
+            <span id="out-threshold-percent">CTR সীমার ১৪৫%</span>
+            <span>আদর্শ CTR সীমা: ৳ ১০,০০,০০০</span>
+          </div>
+        </div>
+
+        <!-- KYC & Originator Details Grid -->
+        <div class="card-grid-2">
+          <div class="info-panel">
+            <div class="info-panel-title">হিসাবধারীর কেওয়াইসি তথ্য</div>
+            <div class="kv-list">
+              <div class="kv-item">
+                <span class="kv-key">নাম:</span>
+                <span class="kv-val" id="out-holder-name">মোঃ তানভীর আহমেদ</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">NID নম্বর:</span>
+                <span class="kv-val" id="out-nid">1988459201847</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">হিসাব নম্বর:</span>
+                <span class="kv-val" id="out-account-no">2050194820014</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">পেশা:</span>
+                <span class="kv-val" id="out-profession">ক্ষুদ্র ইলেকট্রনিক্স ব্যবসায়ী</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <div class="info-panel-title">লেনদেন ও প্রেরকের তথ্য</div>
+            <div class="kv-list">
+              <div class="kv-item">
+                <span class="kv-key">মাধ্যম:</span>
+                <span class="kv-val" id="out-channel">SWIFT / বৈদেশিক রেমিট্যান্স</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">প্রেরক:</span>
+                <span class="kv-val" id="out-originator">গ্লোবাল ট্রেড সলিউশনস লিমিটেড</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">দেশ:</span>
+                <span class="kv-val" id="out-country">সংযুক্ত আরব আমিরাত (UAE)</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">প্রেরক ব্যাংক:</span>
+                <span class="kv-val" id="out-orig-bank">এমিরেটস ইন্টারন্যাশনাল ব্যাংক</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-key">SWIFT/BIC:</span>
+                <span class="kv-val" id="out-swift">EBILAEADXXX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Red Flags -->
+        <div class="info-panel">
+          <div class="info-panel-title">শনাক্তকৃত রেড ফ্ল্যাগ সূচকসমূহ</div>
+          <div class="tags-wrap" id="out-flags-container"></div>
+        </div>
+
+        <!-- Observation Narrative -->
+        <div class="narrative-box">
+          <div class="info-panel-title" style="border: none; padding: 0; margin: 0;">সন্দেহের বিবরণ ও পর্যবেক্ষণ</div>
+          <p class="narrative-text" id="out-narrative"></p>
+        </div>
+
+        <div class="card-footer-note">
+          <span>নোট: এটি শুধুমাত্র একাডেমিক গবেষণা ও প্রশিক্ষণের জন্য প্রস্তুতকৃত নমুনা প্রতিবেদন।</span>
+          <span>CTR মানদণ্ড: ১০,০০,০০০ টাকা</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toBengaliDigits(numStr) {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(numStr).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    function formatBDT(amount) {
+      const val = Number(amount) || 0;
+      const formatted = val.toLocaleString('en-IN');
+      return '৳ ' + toBengaliDigits(formatted);
+    }
+
+    function addCustomFlag() {
+      const input = document.getElementById('custom-flag-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('flag-list');
+      const label = document.createElement('label');
+      label.className = 'checkbox-item';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.value = text;
+      checkbox.onchange = updateCard;
+
+      const span = document.createElement('span');
+      span.textContent = text;
+
+      label.appendChild(checkbox);
+      label.appendChild(span);
+      list.appendChild(label);
+
+      input.value = '';
+      updateCard();
+    }
+
+    function updateCard() {
+      // Text fields
+      const map = [
+        ['in-report-id', 'out-report-id', 'DEMO-STR-2026-000'],
+        ['in-bank-name', 'out-bank-name', 'নির্ধারিত নয়'],
+        ['in-holder-name', 'out-holder-name', 'নির্ধারিত নয়'],
+        ['in-nid', 'out-nid', 'নির্ধারিত নয়'],
+        ['in-account-no', 'out-account-no', 'নির্ধারিত নয়'],
+        ['in-profession', 'out-profession', 'নির্ধারিত নয়'],
+        ['in-date', 'out-date', '—'],
+        ['in-channel', 'out-channel', 'নির্ধারিত নয়'],
+        ['in-originator', 'out-originator', 'নির্ধারিত নয়'],
+        ['in-country', 'out-country', 'নির্ধারিত নয়'],
+        ['in-orig-bank', 'out-orig-bank', 'নির্ধারিত নয়'],
+        ['in-swift', 'out-swift', '—'],
+        ['in-narrative', 'out-narrative', 'কোনো পর্যবেক্ষণ যুক্ত করা হয়নি।']
+      ];
+
+      map.forEach(([inId, outId, fallback]) => {
+        const val = document.getElementById(inId).value.trim();
+        document.getElementById(outId).textContent = val || fallback;
+      });
+
+      // Amount & 10 Lakh CTR Comparison
+      const amount = Math.max(0, Number(document.getElementById('in-amount').value) || 0);
+      const ctrThreshold = 1000000;
+      const ratio = (amount / ctrThreshold) * 100;
+      const clampedWidth = Math.min(100, ratio);
+
+      document.getElementById('out-amount').textContent = formatBDT(amount);
+      document.getElementById('out-threshold-percent').textContent =
+        'CTR সীমার ' + toBengaliDigits(Math.round(ratio)) + '%';
+
+      const thresholdBar = document.getElementById('out-threshold-bar');
+      thresholdBar.style.width = clampedWidth + '%';
+      if (amount >= ctrThreshold) {
+        thresholdBar.style.backgroundColor = '#dc2626';
+      } else if (amount >= ctrThreshold * 0.8) {
+        thresholdBar.style.backgroundColor = '#d97706';
+      } else {
+        thresholdBar.style.backgroundColor = '#0f766e';
+      }
+
+      // Red Flags & Automated Risk Level Meter
+      const checkboxes = document.querySelectorAll('#flag-list input[type="checkbox"]:checked');
+      const flagsContainer = document.getElementById('out-flags-container');
+      flagsContainer.innerHTML = '';
+
+      if (checkboxes.length === 0) {
+        const emptySpan = document.createElement('span');
+        emptySpan.style.fontSize = '0.82rem';
+        emptySpan.style.color = '#64748b';
+        emptySpan.textContent = 'কোনো রেড ফ্ল্যাগ সূচক নির্বাচিত হয়নি।';
+        flagsContainer.appendChild(emptySpan);
+      } else {
+        checkboxes.forEach(cb => {
+          const tag = document.createElement('span');
+          tag.className = 'flag-tag';
+          tag.textContent = cb.value;
+          flagsContainer.appendChild(tag);
+        });
+      }
+
+      const count = checkboxes.length;
+      const riskBadge = document.getElementById('out-risk-badge');
+      const riskBar = document.getElementById('out-risk-bar');
+      const riskNote = document.getElementById('out-risk-note');
+
+      if (count === 0) {
+        riskBadge.textContent = 'নিম্ন ঝুঁকি (Low)';
+        riskBadge.style.backgroundColor = '#16a34a';
+        riskBar.style.width = '20%';
+        riskBar.style.backgroundColor = '#16a34a';
+        riskNote.textContent = 'নির্বাচিত রেড ফ্ল্যাগ সূচক: ০টি — স্বাভাবিক লেনদেন প্রোফাইল।';
+      } else if (count <= 2) {
+        riskBadge.textContent = 'মাঝারি ঝুঁকি (Medium)';
+        riskBadge.style.backgroundColor = '#d97706';
+        riskBar.style.width = '50%';
+        riskBar.style.backgroundColor = '#d97706';
+        riskNote.textContent = 'নির্বাচিত রেড ফ্ল্যাগ সূচক: ' + toBengaliDigits(count) + 'টি — প্রাথমিক যাচাই ও পর্যবেক্ষণ প্রয়োজন।';
+      } else if (count === 3) {
+        riskBadge.textContent = 'উচ্চ ঝুঁকি (High)';
+        riskBadge.style.backgroundColor = '#dc2626';
+        riskBar.style.width = '80%';
+        riskBar.style.backgroundColor = '#dc2626';
+        riskNote.textContent = 'নির্বাচিত রেড ফ্ল্যাগ সূচক: ' + toBengaliDigits(count) + 'টি — নিবিড় তদন্ত ও কমপ্লায়েন্স পর্যালোচনা আবশ্যক।';
+      } else {
+        riskBadge.textContent = 'অতি উচ্চ ঝুঁকি (Critical)';
+        riskBadge.style.backgroundColor = '#991b1b';
+        riskBar.style.width = '100%';
+        riskBar.style.backgroundColor = '#991b1b';
+        riskNote.textContent = 'নির্বাচিত রেড ফ্ল্যাগ সূচক: ' + toBengaliDigits(count) + 'টি — জরুরি ভিত্তিতে STR দাখিলের উপযোগী।';
+      }
+    }
+
+    // Pure client-side SVG foreignObject -> Canvas -> PNG download (zero external dependencies)
+    function saveAsImage() {
+      const card = document.getElementById('str-card-capture');
+      const rect = card.getBoundingClientRect();
+      const scale = 2;
+      const width = Math.ceil(rect.width);
+      const height = Math.ceil(rect.height);
+
+      const clone = card.cloneNode(true);
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+
+      const styleTags = Array.from(document.querySelectorAll('style'))
+        .map(s => s.outerHTML)
+        .join('\n');
+
+      const xhtml = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}">
+          <foreignObject width="100%" height="100%" transform="scale(${scale})">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="background:#ffffff; width:${width}px; height:${height}px;">
+              ${styleTags}
+              ${clone.outerHTML}
+            </div>
+          </foreignObject>
+        </svg>
+      `;
+
+      const svgBlob = new Blob([xhtml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+
+        const reportId = (document.getElementById('in-report-id').value.trim() || 'STR-Demo').replace(/[^a-zA-Z0-9-_]/g, '_');
+        const link = document.createElement('a');
+        link.download = reportId + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        alert('ছবি তৈরি করতে সমস্যা হয়েছে। অনুগ্রহ করে প্রিন্ট বাটন ব্যবহার করে PDF হিসেবে সেভ করুন।');
+      };
+
+      img.src = url;
+    }
+
+    // Initialize on load
+    updateCard();
+  </script>
+</body>
+</html>
